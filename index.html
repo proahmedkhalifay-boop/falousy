@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b8f6a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.png">
+<title>فلوسي</title>
+<style>
+:root{--navy:#0b8f6a;--navy2:#2fd0a0;--bg:#f2fbf7;--card:#fff;--tx:#0d3b30;--mu:#6d8f84;--red:#e4572e;--redbg:#ffe9e1;--grn:#0b8f6a;--grnbg:#d9f6ea;--bd:#dcf0e8;--pur:#fff1d6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:96px;min-height:100vh}
+.top{display:flex;align-items:flex-start;justify-content:space-between;padding:22px 18px 6px}
+.top h1{margin:0;font-size:24px}.top p{margin:4px 0 0;color:var(--mu);font-size:14px}
+.sw{width:40px;height:40px;border-radius:50%;border:0;background:#fff;box-shadow:0 1px 6px #0002;font-size:18px;color:var(--tx)}
+main{padding:6px 18px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:22px;padding:20px;margin:8px 0 12px;box-shadow:0 6px 16px #17406b44}
+.hero small{opacity:.8;font-size:14px}.hero .big{font-size:42px;font-weight:800;margin:6px 0 12px}.hero .big span{font-size:14px;font-weight:400;opacity:.8;margin-inline-end:6px}
+.hero .two{display:flex;justify-content:space-between;border-top:1px solid #fff3;padding-top:12px}
+.hero .two div b{display:block;font-size:20px;margin-top:3px}
+.g{color:#6ee7a0}.r{color:#fda4a4}
+.acts{display:flex;gap:10px;margin-bottom:14px}
+.acts button{flex:1;padding:15px;border:0;border-radius:16px;font-size:16px;font-weight:700}
+.acts .a1{background:var(--grnbg);color:var(--grn)}.acts .a2{background:var(--redbg);color:var(--red)}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 8px}.sec b{font-size:17px}.sec button{background:none;border:0;color:var(--navy2);font-size:13px}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 4px #0000000d}
+.ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none}
+.ic.o{background:var(--redbg);color:var(--red)}.ic.i{background:var(--grnbg);color:var(--grn)}.ic.p{background:var(--pur);color:#4955c8}
+.item .m{flex:1;min-width:0}.item .m b{display:block;font-size:16px}.item .m small{color:var(--mu);font-size:12px}
+.item .a{font-weight:800;white-space:nowrap}.in{color:var(--grn)}.out{color:var(--red)}
+.sub{display:flex;align-items:center;justify-content:space-between;background:#fff6dc;border:1px solid #f1dfa6;border-radius:16px;padding:12px 14px;margin:10px 0}
+.sub b{color:#8a5a00}.sub small{display:block;color:#b08a3a;margin-top:2px}
+.sub button{background:#e6a117;color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:700}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--bd);display:flex;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:5}
+.nav button{flex:1;border:0;background:none;color:var(--mu);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav button i{font-style:normal;font-size:22px}.nav button.on{color:var(--navy);font-weight:700}
+.welcome{padding:70px 22px 20px;text-align:center}
+.logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.welcome h1{margin:0 0 8px;font-size:26px}.welcome p{color:var(--mu);margin:0 0 26px}
+.mod{display:flex;align-items:center;gap:14px;background:#fff;border:0;width:100%;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px #0000000f;text-align:start}
+.mod .ic{width:56px;height:56px;font-size:26px;border-radius:16px}.mod b{display:block;font-size:20px}.mod small{color:var(--mu)}.mod .ch{margin-inline-start:auto;color:#c0c8d4;font-size:22px}
+.foot{color:var(--mu);font-size:13px;margin-top:22px}
+.modal{position:fixed;inset:0;background:#0007;display:none;align-items:flex-end;z-index:9}.modal.on{display:flex}
+.sheet{background:#fff;width:100%;border-radius:24px 24px 0 0;padding:18px;max-height:92vh;overflow:auto}
+.sheet h2{margin:0 0 8px;font-size:19px}
+label{display:block;font-size:13px;color:var(--mu);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--bd);border-radius:12px;font-size:16px;font-family:inherit;background:#fafbfd;color:var(--tx)}
+.btns{display:flex;gap:8px;margin-top:16px}
+.btn{flex:1;padding:14px;border:0;border-radius:14px;font-size:16px;font-weight:700;background:var(--navy);color:#fff}
+.btn.gr{background:#eaeef5;color:var(--tx)}.btn.rd{background:var(--redbg);color:var(--red)}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:11px;border:1px solid var(--bd);border-radius:12px;background:#fff;font-size:15px}.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.empty{text-align:center;color:var(--mu);padding:26px 0;background:#fff;border-radius:16px}
+.chip{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--grnbg);color:var(--grn);margin-inline-start:6px}
+.link{color:var(--navy2);font-weight:700;background:none;border:0;font-size:15px;padding:8px 0}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}.bar .t{flex:1;height:10px;background:#eaeef5;border-radius:6px;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--navy2)}.bar span:first-child{width:62px}.bar span:last-child{width:70px;text-align:end;font-weight:700}
+.note{color:var(--mu);font-size:12px;text-align:center;margin-top:14px}
+.tools{display:flex;gap:8px;margin-top:10px}
+/* ===== المظهر الأخضر (غيّر الألوان من :root فوق) ===== */
+
+body{background:linear-gradient(180deg,#e6f9f1 0,#f2fbf7 260px)}
+.hero{background:linear-gradient(135deg,#0b8f6a,#2fd0a0 70%,#7be3c0);border-radius:28px;box-shadow:0 10px 24px #0b8f6a44;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;left:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:#ffffff22}
+.hero:before{content:"";position:absolute;left:30px;bottom:-60px;width:120px;height:120px;border-radius:50%;background:#ffffff18}
+.hero .two{border-color:#fff5}
+.g{color:#d9ffe9}.r{color:#ffe0d4}
+.item{border-radius:20px;box-shadow:0 3px 10px #0b8f6a14}
+.ic{border-radius:50%}.ic.p{background:#fff1d6;color:#c77a00}
+.acts button{border-radius:22px;box-shadow:0 3px 8px #0001}
+.acts .a1{background:#0b8f6a;color:#fff}.acts .a2{background:#fff;color:#e4572e;border:2px solid #ffd2c4}
+.nav{border-radius:22px 22px 0 0;box-shadow:0 -4px 16px #0b8f6a18;border:0}.nav button.on{color:#0b8f6a}
+.mod{border-radius:26px;box-shadow:0 4px 14px #0b8f6a18}
+.logo{background:linear-gradient(135deg,#0b8f6a,#2fd0a0);border-radius:50%}
+.sub{background:linear-gradient(135deg,#fff1d6,#ffe0a3);border:0;border-radius:20px}.sub button{background:#ff9f1c}
+.top h1{color:#0d3b30}
+.btn{background:#0b8f6a}
+
+.sheet{border-radius:28px 28px 0 0}
+input,select,textarea{background:#f7fcfa;border-radius:14px}
+.btn.gr{background:#e3f4ee;color:#0d3b30}.btn.rd{background:#ffe9e1;color:#e4572e}
+.seg button.on{background:#0b8f6a;border-color:#0b8f6a}
+.sw{box-shadow:0 2px 8px #0b8f6a22}
+.bar .t i{background:#2fd0a0}
+.chip{background:#d9f6ea;color:#0b8f6a}
+.link{color:#0b8f6a}
+.thumb{width:100%;max-height:180px;object-fit:cover;border-radius:16px;display:block;margin-top:6px}
+.imgbtns{display:flex;gap:8px;margin-top:6px}.imgbtns button{flex:1;padding:12px;border:1px dashed #2fd0a0;background:#f7fcfa;border-radius:14px;font-size:14px;color:#0b8f6a;font-weight:700}
+.imgrm{margin-top:6px;width:100%;padding:10px;border:0;border-radius:12px;background:#ffe9e1;color:#e4572e;font-weight:700}
+#viewer{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:20}#viewer img{max-width:96vw;max-height:92vh;border-radius:8px}
+.av{width:64px;height:64px;border-radius:50%;object-fit:cover;display:block}
+.logo.big{width:96px;height:96px;font-size:40px;overflow:hidden;padding:0}.logo.big img{width:100%;height:100%;object-fit:cover}
+.logo img{width:100%;height:100%;object-fit:cover}.logo{overflow:hidden}
+.pl{display:inline-block;margin-top:2px;background:none;border:0;color:#0b8f6a;font-size:14px;font-weight:700}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="viewer" onclick="this.style.display='none'"><img id="vimg"></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeM()"><div class="sheet" id="sheet"></div></div>
+<script>
+const K='bernamegy.v2';
+let D=load();let M=localStorage.getItem('bernamegy.mod')||null;let PG=0;let V=null;
+function load(){try{const d=JSON.parse(localStorage.getItem(K));if(d&&d.tx)return d}catch(e){}
+ try{const o=JSON.parse(localStorage.getItem('bernamegy.v1'));if(o&&o.tx)return{name:'أحمد',shop:'',...o}}catch(e){}
+ return{name:'',shop:'',tx:[],debts:[],parties:[],ent:[]}}
+function save(){try{localStorage.setItem(K,JSON.stringify(D));localStorage.setItem('bernamegy.chg',(+localStorage.getItem('bernamegy.chg')||0)+1);snap()}catch(e){alert('تعذر الحفظ: مساحة التخزين ممتلئة أو التصفح الخاص')}}
+// ---- auto backup: internal snapshots in IndexedDB (second copy inside the browser)
+function idb(){return new Promise((ok,no)=>{const r=indexedDB.open('bernamegy-bk',1);r.onupgradeneeded=()=>r.result.createObjectStore('s',{keyPath:'ts'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function snap(){try{const db=await idb();const tx=db.transaction('s','readwrite');const st=tx.objectStore('s');st.put({ts:Date.now(),data:JSON.stringify(D)});
+ const all=await new Promise(ok=>{const q=st.getAll();q.onsuccess=()=>ok(q.result)});all.sort((a,b)=>b.ts-a.ts);
+ const keep=new Set(all.slice(0,10).map(x=>x.ts));const days=new Set();all.slice().reverse().forEach(x=>{const d=new Date(x.ts).toDateString();if(!days.has(d)){days.add(d);if(days.size<=30)keep.add(x.ts)}});
+ all.forEach(x=>{if(!keep.has(x.ts))st.delete(x.ts)})}catch(e){}}
+async function snaps(){try{const db=await idb();return await new Promise(ok=>{const q=db.transaction('s').objectStore('s').getAll();q.onsuccess=()=>ok(q.result.sort((a,b)=>b.ts-a.ts))})}catch(e){return[]}}
+async function restoreSnap(){const a=await snaps();if(!a.length)return openM('<h2>لا توجد نسخ داخلية</h2><p>لسه مفيش نسخ تلقائية محفوظة.</p><div class="btns"><button class="btn gr" onclick="closeM()">إغلاق</button></div>');
+ openM('<h2>نسخ تلقائية داخل التطبيق</h2><p style="color:var(--mu);font-size:13px">بتتحفظ لوحدها بعد كل تعديل (آخر 10 + نسخة من كل يوم). اختار واحدة ترجع ليها.</p>'+a.slice(0,15).map(x=>{const d=JSON.parse(x.data);const t=new Date(x.ts);return`<div class="item" onclick="doRestore(${x.ts})"><div class="m"><b>${t.toLocaleDateString('ar-EG')} ${t.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}</b><small>${d.tx.length} معاملة · ${d.parties.length} حساب · ${d.debts.length} دين</small></div></div>`}).join(''))}
+async function doRestore(ts){if(!confirm('هترجع لنسخة قديمة وبياناتك الحالية هتتستبدل. متأكد؟'))return;const a=await snaps();const x=a.find(y=>y.ts==ts);if(x){D=JSON.parse(x.data);save();closeM();render()}}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+// ---- صور المعاملات: بتتخزن في IndexedDB (مش في localStorage لأنه صغير)
+let PI={cur:null,data:null,removed:false};
+function idbI(){return new Promise((ok,no)=>{const r=indexedDB.open('bernamegy-img',1);r.onupgradeneeded=()=>r.result.createObjectStore('i');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function putImg(id,data){const db=await idbI();return new Promise((ok,no)=>{const t=db.transaction('i','readwrite');t.objectStore('i').put(data,id);t.oncomplete=ok;t.onerror=()=>no(t.error)})}
+async function getImg(id){try{const db=await idbI();return await new Promise(ok=>{const q=db.transaction('i').objectStore('i').get(id);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){return null}}
+async function delImg(id){try{const db=await idbI();const t=db.transaction('i','readwrite');t.objectStore('i').delete(id)}catch(e){}}
+async function allImgs(){try{const db=await idbI();return await new Promise(ok=>{const o={};const q=db.transaction('i').objectStore('i').openCursor();q.onsuccess=()=>{const c=q.result;if(c){o[c.key]=c.value;c.continue()}else ok(o)};q.onerror=()=>ok(o)})}catch(e){return{}}}
+function compress(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const m=1280,k=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',0.7))};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
+function imgField(cur){PI={cur:cur||null,data:null,removed:false};setTimeout(drawImg,0);return`<label>صورة أو سكرين (اختياري)</label><div id="imgbox"></div><input type="file" accept="image/*" capture="environment" id="imgc" hidden onchange="picked(this)"><input type="file" accept="image/*" id="imgf" hidden onchange="picked(this)">`}
+async function drawImg(){const b=document.getElementById('imgbox');if(!b)return;let src=PI.data;if(!src&&PI.cur&&!PI.removed)src=await getImg(PI.cur);
+ if(src){b.innerHTML=`<img class="thumb" src="${src}" onclick="showSrc(this.src)"><button type="button" class="imgrm" onclick="rmImg()">حذف الصورة</button>`}
+ else if(PI.cur&&!PI.removed){b.innerHTML='<div class="empty" style="padding:10px">الصورة مش موجودة على الجهاز ده</div><button type="button" class="imgrm" onclick="rmImg()">شيل الإشارة</button>'}
+ else b.innerHTML='<div class="imgbtns"><button type="button" onclick="imgc.click()">📷 كاميرا</button><button type="button" onclick="imgf.click()">🖼 المعرض / سكرين</button></div>'}
+async function picked(inp){const f=inp.files[0];if(!f)return;try{PI.data=await compress(f);PI.removed=false;drawImg()}catch(e){alert('مقدرتش أفتح الصورة دي')}inp.value=''}
+function rmImg(){PI.data=null;PI.removed=true;drawImg()}
+function showSrc(src){vimg.src=src;viewer.style.display='flex'}
+async function showId(id){const d=await getImg(id);if(d)showSrc(d);else alert('الصورة مش موجودة على الجهاز ده')}
+async function commitImg(r){if(PI.removed&&r.img){await delImg(r.img);r.img=null}
+ if(PI.data){if(r.img)await delImg(r.img);r.img=uid();await putImg(r.img,PI.data)}PI={cur:null,data:null,removed:false}}
+async function updInfo(){const el=document.getElementById('imginfo');if(!el)return;const a=await allImgs();const ids=Object.keys(a);const kb=Math.round(ids.reduce((s,k)=>s+a[k].length*0.75,0)/1024);el.textContent=ids.length?`الصور المحفوظة: ${ids.length} (حوالي ${kb>1024?(kb/1024).toFixed(1)+' ميجا':kb+' كيلو'}). الصور بتدخل في ملف النسخة الاحتياطية.`:''}
+
+// ---- الملف الشخصي: الاسم (إجباري) والصورة (اختيارية، مخزنة في IndexedDB بمفتاح 'profile')
+let AV={cur:null,data:null,removed:false};
+function compressAvatar(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const z=256,m=Math.min(im.width,im.height),sx=(im.width-m)/2,sy=(im.height-m)/2;const c=document.createElement('canvas');c.width=c.height=z;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,z,z);x.drawImage(im,sx,sy,m,m,0,0,z,z);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',0.8))};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
+function avField(){AV={cur:D.avatar||null,data:null,removed:false};setTimeout(drawAv,0);return`<label>صورتك (اختياري)</label><div id="avbox"></div><input type="file" accept="image/*" capture="user" id="avc" hidden onchange="pickedAv(this)"><input type="file" accept="image/*" id="avf" hidden onchange="pickedAv(this)">`}
+async function drawAv(){const b=document.getElementById('avbox');if(!b)return;let src=AV.data;if(!src&&AV.cur&&!AV.removed)src=await getImg(AV.cur);
+ b.innerHTML=(src?`<div style="display:flex;align-items:center;gap:12px"><img class="av" src="${src}"><button type="button" class="imgrm" style="margin:0;flex:1" onclick="rmAv()">شيل الصورة</button></div>`:'<div class="imgbtns"><button type="button" onclick="avc.click()">📷 سيلفي</button><button type="button" onclick="avf.click()">🖼 من المعرض</button></div>')}
+async function pickedAv(inp){const f=inp.files[0];if(!f)return;try{AV.data=await compressAvatar(f);AV.removed=false;drawAv()}catch(e){alert('مقدرتش أفتح الصورة دي')}inp.value=''}
+function rmAv(){AV.data=null;AV.removed=true;drawAv()}
+async function commitAv(){if(AV.data){await putImg('profile',AV.data);D.avatar='profile'}else if(AV.removed){await delImg('profile');D.avatar=null}}
+async function saveSetup(){const n=document.getElementById('nm').value.trim();if(!n)return alert('لازم تكتب اسمك الأول');D.name=n;await commitAv();save();render()}
+function setup(){return`<div class="welcome" style="padding-top:40px"><div class="logo">؟</div><h1>أهلاً بيك</h1><p>عرّفنا بنفسك الأول</p><div style="text-align:start"><label>اسمك (مطلوب)</label><input id="nm" placeholder="اكتب اسمك" autocomplete="name">${avField()}</div><div class="btns"><button class="btn" onclick="saveSetup()">يلا نبدأ</button></div><p><button class="link" onclick="imp()">عندي نسخة احتياطية؟ استرجعها</button></p><div class="note">بياناتك بتتحفظ على التليفون ده بس</div></div>`}
+function profileM(){openM(`<h2>الملف الشخصي</h2><label>الاسم</label><input id="nm" value="${esc(D.name)}">${avField()}<div class="btns"><button class="btn" onclick="saveProfile()">حفظ</button></div>`)}
+async function saveProfile(){const n=document.getElementById('nm').value.trim();if(!n)return alert('الاسم مطلوب');D.name=n;await commitAv();save();closeM();render()}
+async function updAv(){const el=document.getElementById('avlogo');if(!el||!D.avatar)return;const d=await getImg(D.avatar);if(d)el.innerHTML=`<img src="${d}">`}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const f=n=>(Math.round(n*100)/100).toLocaleString('en-US');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sum=(a,fn)=>a.reduce((s,x)=>s+fn(x),0);
+const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const dl=d=>{const[y,m,dd]=d.split('-');return +dd+' '+MN[m-1]};
+const ago=d=>{const n=Math.round((new Date(today())-new Date(d))/864e5);return n<=0?'النهارده':n==1?'امبارح':n+' يوم'};
+function setMod(m){M=m;PG=0;V=null;if(m)localStorage.setItem('bernamegy.mod',m);else localStorage.removeItem('bernamegy.mod');render()}
+function go(p){PG=p;V=null;render()}
+function render(){window.scrollTo(0,0);app.innerHTML=!D.name.trim()?setup():(!M?welcome():(M=='m'?mine():work()));setTimeout(updInfo,0);setTimeout(updAv,0)}
+function welcome(){return`<div class="welcome"><div class="logo big" id="avlogo" onclick="profileM()">${esc(D.name[0]||'ب')}</div><h1>أهلاً يا ${esc(D.name)}</h1><button class="pl" onclick="profileM()">✎ تعديل الاسم والصورة</button><p>هتستخدمه في إيه؟</p>
+<button class="mod" onclick="setMod('m')"><div class="ic i">ف</div><div><b>فلوسي</b><small>مصاريفي وديوني</small></div><span class="ch">‹</span></button>
+<button class="mod" onclick="setMod('w')"><div class="ic p">ش</div><div><b>شغلي</b><small>عملاء وموردين وكشف حساب</small></div><span class="ch">‹</span></button>
+<div class="foot">تقدر تنقل بينهم في أي وقت</div><div class="note">بياناتك محفوظة على التليفون ده فقط</div></div>`}
+function renameMe(){openM(`<h2>اسمك</h2><input id="w" value="${esc(D.name)}"><div class="btns"><button class="btn" onclick="if(w.value.trim()){D.name=w.value.trim();save();closeM();render()}">حفظ</button></div>`)}
+function renameShop(){openM(`<h2>اسم المحل</h2><input id="w" value="${esc(D.shop)}"><div class="btns"><button class="btn" onclick="D.shop=w.value.trim();save();closeM();render()">حفظ</button></div>`)}
+function nav(items){return`<div class="nav">`+items.map(([l,i],k)=>`<button class="${PG==k&&!V?'on':''}" onclick="go(${k})"><i>${i}</i>${l}</button>`).join('')+'</div>'}
+function head(t,sub,click){return`<div class="top"><button class="sw" onclick="setMod(null)">⇄</button><div style="text-align:start"><h1>${t}</h1><p ${click?`onclick="${click}"`:''}>${sub}</p></div></div>`}
+function debtLeft(d){return d.amt-sum(d.pays||[],p=>p.amt)}
+const PMG=[['كاش',['كاش']],['محافظ وتحويل',['فودافون كاش','InstaPay','اتصالات كاش','أورنج كاش','وي باي','فوري','كارت فيزا/ماستر']],['بنوك',['البنك الأهلي المصري','بنك مصر','بنك القاهرة','البنك التجاري الدولي CIB','QNB الأهلي','بنك الإسكندرية','بنك فيصل الإسلامي','بنك قناة السويس','بنك أبوظبي الأول','بنك أبوظبي الإسلامي','المصرف المتحد','بنك التعمير والإسكان','بنك الإمارات دبي الوطني','البنك العربي الأفريقي','بنك الكويت الوطني','HSBC','بنك المشرق','بنك آخر']]];
+function pmField(v){return`<label>طريقة الدفع</label><select id="pm"><option value="">غير محدد</option>${PMG.map(g=>`<optgroup label="${g[0]}">${g[1].map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('')}</optgroup>`).join('')}</select>`}
+function pmT(v){return v?' · 💳 '+esc(v):''}
+const CATS=['أكل','مواصلات','فواتير','إيجار','صحة','ترفيه','مرتب','سلفة','أخرى'];
+function txRow(x){return`<div class="item" onclick="txM('${x.id}')"><div class="ic ${x.t=='in'?'i':'o'}">${x.t=='in'?'+':'−'}</div><div class="m"><b>${esc(x.note||x.cat)}</b><small>${dl(x.d)} · ${esc(x.cat)}${pmT(x.pm)}${x.img?' · 📎':''}</small></div><div class="a ${x.t=='in'?'in':'out'}">${x.t=='in'?'+':'−'}${f(x.amt)}</div></div>`}
+function mine(){
+ const nv=nav([['الرئيسية','◉'],['الديون','⇄'],['التقارير','▤']]);
+ const mo=today().slice(0,7);
+ if(PG==0){const inc=sum(D.tx.filter(x=>x.t=='in'&&x.d.startsWith(mo)),x=>x.amt),exp=sum(D.tx.filter(x=>x.t=='out'&&x.d.startsWith(mo)),x=>x.amt);
+  const all=sum(D.tx,x=>x.t=='in'?x.amt:-x.amt);const sorted=D.tx.slice().sort((a,b)=>b.d.localeCompare(a.d)||0);
+  return head('فلوسي',MN[new Date().getMonth()]+' '+new Date().getFullYear())+`<main>${banner()}<div class="hero"><small>الرصيد</small><div class="big"><span>ج.م</span>${f(all)}</div><div class="two"><div><small>الدخل (الشهر)</small><b class="g">${f(inc)}</b></div><div><small>المصروف (الشهر)</small><b class="r">${f(exp)}</b></div></div></div>
+  <div class="acts"><button class="a1" onclick="txM(null,'in')">+ دخل</button><button class="a2" onclick="txM(null,'out')">− مصروف</button></div>
+  <div class="sec"><b>آخر المعاملات</b><button onclick="go(2)">الكل</button></div>`+(sorted.length?sorted.slice(0,15).map(txRow).join(''):'<div class="empty">ابدأ بإضافة أول معاملة</div>')+backup()+'</main>'+nv}
+ if(PG==1){const owe=sum(D.debts.filter(d=>d.dir=='on'),debtLeft),due=sum(D.debts.filter(d=>d.dir=='for'),debtLeft);
+  return head('الديون','عليّ وليّ')+`<main><div class="hero"><small>الصافي</small><div class="big"><span>ج.م</span>${f(due-owe)}</div><div class="two"><div><small>ليّ عند الناس</small><b class="g">${f(due)}</b></div><div><small>عليّ</small><b class="r">${f(owe)}</b></div></div></div>
+  <div class="acts"><button class="a1" onclick="debtM(null,'for')">+ ليّ</button><button class="a2" onclick="debtM(null,'on')">+ عليّ</button></div>`+(D.debts.length?D.debts.slice().reverse().map(d=>{const l=debtLeft(d);return`<div class="item" onclick="debtM('${d.id}')"><div class="ic ${d.dir=='on'?'o':'i'}">${esc(d.who[0])}</div><div class="m"><b>${esc(d.who)}${l<=0?'<span class="chip">تم السداد</span>':''}</b><small>${d.dir=='on'?'عليّ':'ليّ'}${d.img?' · 📎':''} · ${dl(d.d)}${pmT(d.pm)}${d.note?' · '+esc(d.note):''}</small></div><div class="a ${d.dir=='on'?'out':'in'}">${f(l)}</div></div>`}).join(''):'<div class="empty">لا توجد ديون</div>')+'</main>'+nv}
+ // reports
+ const bycat={};D.tx.filter(x=>x.t=='out'&&x.d.startsWith(mo)).forEach(x=>bycat[x.cat]=(bycat[x.cat]||0)+x.amt);
+ const cats=Object.entries(bycat).sort((a,b)=>b[1]-a[1]);const mx=cats[0]?.[1]||1;
+ const months=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');months.push([MN[d.getMonth()],sum(D.tx.filter(x=>x.t=='out'&&x.d.startsWith(k)),x=>x.amt),sum(D.tx.filter(x=>x.t=='in'&&x.d.startsWith(k)),x=>x.amt)])}
+ const bypm={};D.tx.filter(x=>x.d.startsWith(mo)).forEach(x=>{const k=x.pm||'غير محدد';const o=bypm[k]||(bypm[k]=[0,0]);o[x.t=='in'?1:0]+=x.amt});const pms=Object.entries(bypm).sort((a,b)=>(b[1][0]+b[1][1])-(a[1][0]+a[1][1]));
+ const mm=Math.max(1,...months.map(m=>Math.max(m[1],m[2])));
+ return head('التقارير','مصروف الشهر حسب البند')+`<main><div class="item" style="display:block">`+(cats.length?cats.map(([c,v])=>`<div class="bar"><span>${c}</span><div class="t"><i style="width:${v/mx*100}%"></i></div><span>${f(v)}</span></div>`).join(''):'<div class="empty" style="padding:6px">لا توجد مصروفات هذا الشهر</div>')+`</div><div class="sec"><b>حسب طريقة الدفع (الشهر ده)</b></div><div class="item" style="display:block">${pms.length?pms.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><div class="t"></div><span><span class="in">+${f(v[1])}</span> <span class="out">−${f(v[0])}</span></span></div>`).join(''):'<div class="empty" style="padding:6px">لا توجد حركات هذا الشهر</div>'}</div><div class="sec"><b>آخر ٦ شهور</b></div><div class="item" style="display:block">`+months.map(m=>`<div class="bar"><span>${m[0]}</span><div class="t"><i style="width:${m[2]/mm*100}%;background:#2fd0a0"></i></div><span class="in">${f(m[2])}</span></div><div class="bar"><span></span><div class="t"><i style="width:${m[1]/mm*100}%;background:#e4572e"></i></div><span class="out">${f(m[1])}</span></div>`).join('')+'</div></main>'+nv}
+function bal(p){return sum(D.ent.filter(e=>e.p==p.id),e=>e.k=='b'?e.amt:-e.amt)}
+function last(p){const e=D.ent.filter(x=>x.p==p.id).sort((a,b)=>b.d.localeCompare(a.d))[0];return e?'آخر حركة منذ '+ago(e.d):'لا توجد حركات'}
+function partyRow(p){const c=p.type=='c';return`<div class="item" onclick="V='${p.id}';render()"><div class="ic ${c?'i':'p'}">${esc(p.name[0])}</div><div class="m"><b>${esc(p.name)}</b><small>${last(p)}</small></div><div class="a ${c?'in':'out'}">${c?'ليك':'عليك'} ${f(bal(p))}</div></div>`}
+function work(){
+ const nv=nav([['العملاء','◉'],['الموردين','⇄'],['التقارير','▤']]);
+ const cl=D.parties.filter(p=>p.type=='c'),su=D.parties.filter(p=>p.type=='s');
+ const shop=D.shop||'اضغط لإضافة اسم المحل';
+ if(V)return partyPage(nv);
+ if(PG==0){return head('شغلي',esc(shop),'renameShop()')+`<main>${banner()}<div class="hero"><small>إجمالي اللي ليك عند الناس</small><div class="big"><span>ج.م</span>${f(sum(cl,bal))}</div><div class="two"><div><small>عدد العملاء</small><b>${cl.length}</b></div><div><small>عليك للموردين</small><b class="r">${f(sum(su,bal))}</b></div></div></div>
+ <div class="acts"><button class="a1" onclick="partyM('c')">+ عميل</button><button class="a2" onclick="partyM('s')">+ مورد</button></div>
+ <div class="sub"><div><b>تجربة مجانية</b><small>فاصل 24 يوم</small></div><button onclick="alert('الاشتراك غير متاح حاليا، قريبا')">اشترك</button></div>
+ <div class="sec"><b>العملاء</b><button onclick="shareAll()">كشف حساب</button></div>`+(cl.length?cl.map(partyRow).join(''):'<div class="empty">أضف أول عميل</div>')+backup()+'</main>'+nv}
+ if(PG==1)return head('الموردين',esc(shop))+`<main><div class="hero"><small>عليك للموردين</small><div class="big"><span>ج.م</span>${f(sum(su,bal))}</div></div><div class="acts"><button class="a2" onclick="partyM('s')">+ مورد</button></div>`+(su.length?su.map(partyRow).join(''):'<div class="empty">أضف أول مورد</div>')+'</main>'+nv;
+ const top=cl.map(p=>[p,bal(p)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,10);const mx=top[0]?.[1]||1;
+ const mo=today().slice(0,7);const sales=sum(D.ent.filter(e=>e.k=='b'&&e.d.startsWith(mo)&&cl.some(p=>p.id==e.p)),e=>e.amt),coll=sum(D.ent.filter(e=>e.k=='p'&&e.d.startsWith(mo)&&cl.some(p=>p.id==e.p)),e=>e.amt);
+ return head('التقارير',esc(shop))+`<main><div class="hero"><div class="two" style="border:0;padding:0"><div><small>فواتير العملاء (الشهر)</small><b>${f(sales)}</b></div><div><small>المحصّل (الشهر)</small><b class="g">${f(coll)}</b></div></div></div><div class="sec"><b>أكبر المديونيات</b></div><div class="item" style="display:block">`+(top.length?top.map(([p,v])=>`<div class="bar"><span style="width:80px">${esc(p.name)}</span><div class="t"><i style="width:${v/mx*100}%"></i></div><span>${f(v)}</span></div>`).join(''):'<div class="empty" style="padding:6px">لا توجد مديونيات</div>')+'</div></main>'+nv}
+function partyPage(nv){const p=D.parties.find(x=>x.id==V);if(!p){V=null;return work()}const c=p.type=='c';
+ const es=D.ent.filter(e=>e.p==p.id).sort((a,b)=>a.d.localeCompare(b.d));let run=0;const rows=es.map(e=>{run+=e.k=='b'?e.amt:-e.amt;return{...e,run}}).reverse();
+ const lb=c?['فاتورة (عليه)','دفعة استلمتها']:['مشتريات (عليّ)','دفعة دفعتها'];
+ return`<div class="top"><button class="sw" onclick="V=null;render()">›</button><div style="text-align:start"><h1>${esc(p.name)}</h1><p>${c?'عميل':'مورد'} ${esc(p.phone||'')}</p></div></div><main><div class="hero"><small>${c?'ليك عنده':'عليك له'}</small><div class="big"><span>ج.م</span>${f(bal(p))}</div></div>
+ <div class="acts"><button class="a2" onclick="entM('${p.id}','b')">+ ${lb[0]}</button><button class="a1" onclick="entM('${p.id}','p')">+ ${lb[1]}</button></div>
+ <div class="acts"><button style="background:#eaeef5;color:var(--tx)" onclick="share('${p.id}')">مشاركة كشف الحساب</button><button style="background:#fff;color:var(--red)" onclick="delParty('${p.id}')">حذف</button></div>
+ <div class="sec"><b>كشف الحساب</b></div>`+(rows.length?rows.map(e=>`<div class="item" onclick="entEdit('${e.id}')"><div class="ic ${e.k=='b'?'o':'i'}">${e.k=='b'?'+':'−'}</div><div class="m"><b>${e.k=='b'?lb[0]:lb[1]}</b><small>${dl(e.d)}${e.note?' · '+esc(e.note):''}${pmT(e.pm)}${e.img?' · 📎':''} · الرصيد ${f(e.run)}</small></div><div class="a ${e.k=='b'?'out':'in'}">${f(e.amt)}</div></div>`).join(''):'<div class="empty">لا توجد حركات</div>')+'</main>'+nv}
+function bkInfo(){const l=+localStorage.getItem('bernamegy.last')||0;const c=+localStorage.getItem('bernamegy.chg')||0;const since=c-(+localStorage.getItem('bernamegy.chg0')||0);const days=l?Math.floor((Date.now()-l)/864e5):null;return{l,since,days}}
+function banner(){const b=bkInfo();const has=D.tx.length+D.parties.length+D.debts.length>0;if(!has)return'';if(b.l&&b.days<7&&b.since<20)return'';return`<div class="sub" style="background:#fdecec;border-color:#f3b7b7"><div><b style="color:#a12828">خد نسخة احتياطية</b><small style="color:#b25a5a">${b.l?'آخر نسخة منذ '+b.days+' يوم، و'+b.since+' تعديل بعدها':'لسه مأخدتش نسخة خارج التطبيق'}</small></div><button style="background:#c0392b" onclick="exp()">احفظ</button></div>`}
+function backup(){const b=bkInfo();return`<div class="sec"><b>النسخ الاحتياطي</b></div><div class="item" style="display:block;line-height:1.8"><small style="color:var(--mu)">بعد كل تعديل بيتحفظ نسخة تلقائية داخل التطبيق. لكن لو مسحت بيانات المتصفح أو غيرت التليفون بتضيع، فاحفظ نسخة في ملف وابعتها لنفسك على واتساب أو جوجل درايف.<br><span id="imginfo"></span><br>آخر نسخة ملف: <b>${b.l?new Date(b.l).toLocaleDateString('ar-EG'):'لسه مفيش'}</b></small></div><div class="tools"><button class="btn" onclick="exp()">حفظ نسخة (ملف)</button></div><div class="tools"><button class="btn gr" onclick="imp()">استرجاع من ملف</button><button class="btn gr" onclick="restoreSnap()">استرجاع من نسخة تلقائية</button></div>`}
+function openM(h){sheet.innerHTML=h;modal.classList.add('on')}
+function closeM(){modal.classList.remove('on')}
+function seg(id,opts,val){return`<div class="seg" id="${id}">`+opts.map(([v,l])=>`<button type="button" class="${v==val?'on':''}" data-v="${v}" onclick="pick('${id}',this)">${l}</button>`).join('')+'</div>'}
+function pick(id,b){[...document.getElementById(id).children].forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+const sv=id=>document.querySelector('#'+id+' .on')?.dataset.v;
+const num=id=>{const v=parseFloat(String(document.getElementById(id).value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(',','.'));return v>0?v:0};
+function txM(id,t){const x=D.tx.find(a=>a.id==id)||{t:t||'out',cat:t=='in'?'مرتب':'أكل',d:today(),amt:'',note:''};
+ openM(`<h2>${id?'تعديل':(x.t=='in'?'دخل جديد':'مصروف جديد')}</h2>${seg('s1',[['out','مصروف'],['in','دخل']],x.t)}<label>المبلغ</label><input id="a" type="number" inputmode="decimal" value="${x.amt}"><label>البند</label><select id="c">${CATS.map(c=>`<option ${c==x.cat?'selected':''}>${c}</option>`).join('')}</select><label>التاريخ</label><input id="d" type="date" value="${x.d}">${pmField(x.pm)}<label>ملاحظة</label><input id="n" value="${esc(x.note)}">${imgField(x.img)}
+ <div class="btns"><button class="btn" onclick="saveTx('${id||''}')">حفظ</button>${id?`<button class="btn rd" onclick="del('tx','${id}')">حذف</button>`:''}</div>`)}
+async function saveTx(id){const amt=num('a');if(!amt)return alert('اكتب المبلغ');const o={t:sv('s1'),amt,cat:c.value,d:d.value||today(),note:n.value,pm:pm.value};
+ let r;if(id){r=D.tx.find(a=>a.id==id);Object.assign(r,o)}else{r={id:uid(),...o};D.tx.push(r)}await commitImg(r);save();closeM();render()}
+function debtM(id,dir){const x=D.debts.find(a=>a.id==id);
+ if(x){const l=debtLeft(x);return openM(`<h2>${esc(x.who)}</h2><p>${x.dir=='on'?'عليّ':'ليّ'}: إجمالي ${f(x.amt)} · المتبقي <b>${f(l)}</b></p>${(x.pays||[]).map(p=>`<div class="item"><div class="m">دفعة ${dl(p.d)}</div><div class="a">${f(p.amt)}</div></div>`).join('')}${x.img?`<button class="btn gr" style="width:100%;margin:8px 0" onclick="showId('${x.img}')">📎 عرض الصورة المرفقة</button>`:''}<label>تسجيل دفعة</label><input id="a" type="number" inputmode="decimal" value="${l>0?l:''}"><div class="btns"><button class="btn" onclick="payDebt('${id}')">سجل دفعة</button><button class="btn rd" onclick="del('debts','${id}')">حذف الدين</button></div>`)}
+ openM(`<h2>دين جديد</h2>${seg('s1',[['on','عليّ (أنا مدين)'],['for','ليّ (حد مدين لي)']],dir||'on')}<label>الاسم</label><input id="w"><label>المبلغ</label><input id="a" type="number" inputmode="decimal"><label>التاريخ</label><input id="d" type="date" value="${today()}">${pmField('')}<label>ملاحظة</label><input id="n">${imgField(null)}<div class="btns"><button class="btn" onclick="saveDebt()">حفظ</button></div>`)}
+async function saveDebt(){const amt=num('a');if(!w.value.trim()||!amt)return alert('اكتب الاسم والمبلغ');const r={id:uid(),dir:sv('s1'),who:w.value.trim(),amt,d:d.value||today(),note:n.value,pm:pm.value,pays:[]};await commitImg(r);D.debts.push(r);save();closeM();render()}
+function payDebt(id){const amt=num('a');if(!amt)return alert('اكتب المبلغ');D.debts.find(x=>x.id==id).pays.push({amt,d:today()});save();closeM();render()}
+function partyM(t){openM(`<h2>${t=='c'?'عميل جديد':'مورد جديد'}</h2><label>الاسم</label><input id="w"><label>التليفون</label><input id="ph" type="tel"><div class="btns"><button class="btn" onclick="saveParty('${t}')">حفظ</button></div>`)}
+function saveParty(t){if(!w.value.trim())return alert('اكتب الاسم');const id=uid();D.parties.push({id,type:t,name:w.value.trim(),phone:ph.value});save();closeM();V=id;PG=t=='c'?0:1;render()}
+function entM(p,k){const P=D.parties.find(x=>x.id==p);const c=P.type=='c';const t=k=='b'?(c?'فاتورة عليه':'مشتريات عليّ'):(c?'دفعة استلمتها':'دفعة دفعتها');
+ openM(`<h2>${t}</h2><label>المبلغ</label><input id="a" type="number" inputmode="decimal"><label>التاريخ</label><input id="d" type="date" value="${today()}">${pmField('')}<label>بيان</label><input id="n">${imgField(null)}<div class="btns"><button class="btn" onclick="saveEnt('${p}','${k}')">حفظ</button></div>`)}
+async function saveEnt(p,k){const amt=num('a');if(!amt)return alert('اكتب المبلغ');const r={id:uid(),p,k,amt,d:d.value||today(),note:n.value,pm:pm.value};await commitImg(r);D.ent.push(r);save();closeM();render()}
+function entEdit(id){const e=D.ent.find(x=>x.id==id);openM(`<h2>تعديل الحركة</h2><label>المبلغ</label><input id="a" type="number" inputmode="decimal" value="${e.amt}"><label>التاريخ</label><input id="d" type="date" value="${e.d}">${pmField(e.pm)}<label>بيان</label><input id="n" value="${esc(e.note)}">${imgField(e.img)}<div class="btns"><button class="btn" onclick="upEnt('${id}')">حفظ</button><button class="btn rd" onclick="del('ent','${id}')">حذف</button></div>`)}
+async function upEnt(id){const amt=num('a');if(!amt)return alert('اكتب المبلغ');const r=D.ent.find(x=>x.id==id);Object.assign(r,{amt,d:d.value,note:n.value,pm:pm.value});await commitImg(r);save();closeM();render()}
+function del(k,id){if(!confirm('متأكد من الحذف؟'))return;const rr=D[k].find(x=>x.id==id);if(rr&&rr.img)delImg(rr.img);D[k]=D[k].filter(x=>x.id!=id);save();closeM();render()}
+function delParty(id){if(!confirm('حذف الحساب وكل حركاته؟'))return;D.ent.filter(x=>x.p==id&&x.img).forEach(x=>delImg(x.img));D.parties=D.parties.filter(x=>x.id!=id);D.ent=D.ent.filter(x=>x.p!=id);save();V=null;render()}
+function out(t){if(navigator.share)navigator.share({text:t}).catch(()=>{});else openM(`<h2>كشف الحساب</h2><textarea rows="10" readonly>${esc(t)}</textarea><div class="btns"><button class="btn gr" onclick="closeM()">إغلاق</button></div>`)}
+function share(id){const p=D.parties.find(x=>x.id==id);let r=0;const es=D.ent.filter(e=>e.p==id).sort((a,b)=>a.d.localeCompare(b.d));
+ out((D.shop?D.shop+'\n':'')+`كشف حساب: ${p.name}\n`+es.map(e=>{r+=e.k=='b'?e.amt:-e.amt;return`${e.d}  ${e.k=='b'?'+':'-'}${e.amt}  = ${r}${e.pm?'  ['+e.pm+']':''}${e.note?'  ('+e.note+')':''}`}).join('\n')+`\nالرصيد المتبقي: ${r}`)}
+function shareAll(){out((D.shop?D.shop+'\n':'')+'أرصدة العملاء\n'+D.parties.filter(p=>p.type=='c').map(p=>p.name+': '+bal(p)).join('\n')+'\nالإجمالي: '+sum(D.parties.filter(p=>p.type=='c'),bal))}
+async function exp(){const name='backup-'+today()+'.json';const all=await allImgs();const used=new Set([...D.tx,...D.debts,...D.ent].map(x=>x.img).filter(Boolean));if(D.avatar)used.add(D.avatar);const _imgs={};used.forEach(k=>{if(all[k])_imgs[k]=all[k]});const file=new File([JSON.stringify({...D,_imgs})],name,{type:'application/json'});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'نسخة احتياطية'})}else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+  localStorage.setItem('bernamegy.last',Date.now());localStorage.setItem('bernamegy.chg0',localStorage.getItem('bernamegy.chg')||0);render()}catch(e){/* user cancelled share */}}
+function imp(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>{const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result);const im=d._imgs||{};delete d._imgs;if(!d.tx||!d.debts||!d.parties||!d.ent)throw 0;if(!confirm('هيتم استبدال بياناتك الحالية. متأكد؟'))return;for(const k in im)await putImg(k,im[k]);D={name:'',shop:'',...d};save();localStorage.setItem('bernamegy.last',Date.now());localStorage.setItem('bernamegy.chg0',localStorage.getItem('bernamegy.chg')||0);render()}catch(e){alert('ملف غير صالح')}};r.readAsText(i.files[0])};i.click()}
+function showUpd(w){if(document.getElementById('updbar'))return;const b=document.createElement('div');b.id='updbar';b.setAttribute('style','position:fixed;left:12px;right:12px;bottom:14px;z-index:9999;background:#0b8f6a;color:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 6px 20px rgba(0,0,0,.25);font:600 14px Cairo,sans-serif;direction:rtl');b.innerHTML='<span>فيه تحديث جديد للتطبيق</span><button style="background:#fff;color:#0b8f6a;border:0;border-radius:10px;padding:8px 14px;font:700 14px Cairo,sans-serif">اضغط للتحديث</button>';b.querySelector('button').onclick=()=>{b.querySelector('span').textContent='جاري التحديث...';w.postMessage('skip');setTimeout(()=>location.reload(),2500)};document.body.appendChild(b)}
+if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});
+navigator.serviceWorker.register('sw.js').then(r=>{const chk=()=>r.update().catch(()=>{});const watch=w=>{if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)showUpd(w)})};
+if(r.waiting&&navigator.serviceWorker.controller)showUpd(r.waiting);watch(r.installing);r.addEventListener('updatefound',()=>watch(r.installing));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,3600000)}).catch(()=>{})}
+render();
+</script>
+</body>
+</html>
